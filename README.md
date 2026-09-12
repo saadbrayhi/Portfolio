@@ -1,90 +1,75 @@
-# Saad Brayhi — Portfolio
+# Saad Brayhi — Software Engineering Portfolio
 
-A client-facing personal portfolio showcasing my work as a backend-focused full-stack developer.
+A lightweight portfolio for Saad Brayhi, a backend-focused full-stack developer working across APIs, relational data, web clients, and mobile integration.
 
-## Live Demo
+## Live site
 
-[View the live portfolio](https://saad-portfolio-2vt.pages.dev)
+[saad-portfolio-2vt.pages.dev](https://saad-portfolio-2vt.pages.dev)
 
-## Overview
+## Positioning
 
-This portfolio presents selected projects, technical capabilities, and development experience across backend, web, and mobile applications.
+The site is structured around engineering evidence rather than a list of technologies:
 
-It is built as a lightweight static website for fast loading, responsive performance, simple maintenance, and reliable deployment.
+- backend-first product delivery;
+- database and API architecture;
+- integrated web and mobile clients;
+- project case studies with explicit responsibilities;
+- collaboration inside an existing Nx monorepo;
+- professional Git and code-review workflows.
 
-## Tech Stack
+The portfolio does not claim a senior title or unsupported project metrics.
 
-* HTML5
-* CSS3
-* JavaScript
-* Responsive Design
-* Git & GitHub
-* Cloudflare Pages
+## Featured work
 
-## Featured Work
+- **SkillTrade** — Next.js, TypeScript, Prisma, Supabase, and PostgreSQL.
+- **User Management System** — Angular, NestJS, PostgreSQL, TypeORM, and PrimeNG.
+- **Users Mobile App** — Ionic, Angular, Capacitor, and Android.
+- **Pathly** — Next.js, TypeScript, Prisma, and layered API/data architecture.
+- **Task Management Application** — React, Express.js, Prisma, and PostgreSQL.
 
-### SkillTrade
+## Technical approach
 
-A full-stack skill-exchange platform with authentication, proposal management, premium access, user workflows, and a modern Next.js architecture.
+- Semantic HTML5
+- Tokenized, mobile-first responsive CSS
+- Small dependency-free JavaScript layer
+- Keyboard-accessible mobile navigation
+- Reduced-motion and forced-colors support
+- Explicit image dimensions and deferred below-fold image decoding
+- Open Graph, X/Twitter, canonical, theme, and icon metadata
 
-### User Management Application
+No frontend framework or build step is required.
 
-A full-stack CRUD system built with Angular, NestJS, PostgreSQL, TypeORM, and PrimeNG, including server-side pagination, sorting, filtering, search, and validation.
+## Local testing
 
-### Users Mobile App
-
-An Ionic and Angular mobile client connected to the user-management API, with CRUD operations, search, sorting, pagination, validation, and Android support through Capacitor.
-
-### Pathly
-
-A study-abroad guidance platform built with Next.js and TypeScript to help students explore destinations, scholarships, admission requirements, documents, visas, and study paths.
-
-### Task Management Application
-
-A full-stack task management application using React, Node.js, Express, Prisma, and PostgreSQL.
-
-## Deployment
-
-The portfolio is deployed with **Cloudflare Pages** and connected directly to the GitHub repository.
-
-```text
-GitHub main branch
-        ↓
-Cloudflare Pages
-        ↓
-Automatic production deployment
-```
-
-Every push to `main` automatically triggers a new production deployment.
-
-## Local Development
-
-Clone the repository:
+From the repository root:
 
 ```bash
-git clone https://github.com/saadbrayhi/Portfolio.git
-cd Portfolio
+python3 -m http.server 8000
 ```
 
-Open `index.html` directly in your browser or use VS Code Live Server.
+Then open [http://localhost:8000](http://localhost:8000).
 
-## Project Structure
+## Project structure
 
 ```text
 Portfolio/
 ├── assets/
+│   ├── favicon.jpg
+│   ├── og-cover.jpg
+│   ├── skilltrade-preview.jpg
+│   └── users-mobile-preview.jpg
 ├── index.html
 ├── style.css
 ├── script.js
 └── README.md
 ```
 
+## Deployment
+
+The repository is deployed to Cloudflare Pages. A push to the configured production branch triggers the existing deployment workflow.
+
 ## Contact
 
-* GitHub: https://github.com/saadbrayhi
-* LinkedIn: https://www.linkedin.com/in/saad-brayhi-425784397
-* Email: [saadbrayhi123@gmail.com](mailto:saadbrayhi123@gmail.com)
-
----
-
-Built and maintained by Saad Brayhi.
+- [GitHub](https://github.com/saadbrayhi)
+- [LinkedIn](https://www.linkedin.com/in/saad-brayhi-425784397)
+- [Email](mailto:saadbrayhi123@gmail.com)
