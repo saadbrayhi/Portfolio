@@ -24,7 +24,7 @@ The portfolio does not claim a senior title or unsupported project metrics.
 - **SkillTrade** — Next.js, TypeScript, Prisma, Supabase, and PostgreSQL.
 - **User Management System** — Angular, NestJS, PostgreSQL, TypeORM, and PrimeNG.
 - **Users Mobile App** — Ionic, Angular, Capacitor, and Android.
-- **Pathly** — Next.js, TypeScript, Prisma, and layered API/data architecture.
+- **Pathly** — Next.js, TypeScript, Prisma, layered API/data architecture, and a [live platform](https://pathly-mocha.vercel.app/).
 - **Task Management Application** — React, Express.js, Prisma, and PostgreSQL.
 
 ## Technical approach
@@ -56,8 +56,7 @@ Portfolio/
 ├── assets/
 │   ├── favicon.jpg
 │   ├── og-cover.jpg
-│   ├── skilltrade-preview.jpg
-│   └── users-mobile-preview.jpg
+│   └── skilltrade-preview.jpg
 ├── index.html
 ├── style.css
 ├── script.js
