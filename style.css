@@ -595,8 +595,11 @@ footer a:first-child {
   }
 }
 /* Keep the same silhouette when WebGL isn't available. */
+.art.ready canvas {
+  pointer-events: auto;
+}
 .art:not(.ready) canvas {
-  background: url(assets/trefoil.webp) center/contain no-repeat;
+  background: url(assets/sb.webp) center/contain no-repeat;
 }
 .art {
   background: radial-gradient(closest-side, #3349ee42, transparent);
@@ -625,6 +628,19 @@ footer a:first-child {
   background: #0e1424;
   color: #acbfe8;
   font: 700 14px Manrope;
+}
+.pause::before {
+  content: "";
+  width: 5px;
+  height: 14px;
+  border-inline: 3px solid;
+}
+.pause.paused::before {
+  width: 0;
+  height: 0;
+  border: 8px solid transparent;
+  border-left: 12px solid currentColor;
+  transform: translateX(5px);
 }
 .pause:hover {
   border-color: #70baff;
@@ -728,7 +744,7 @@ footer a:first-child {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: url(assets/trefoil.webp) right -10% top 35% / 55% auto no-repeat;
+  background: url(assets/sb.webp) right -10% top 50% / 55% auto no-repeat;
   mask-image: linear-gradient(90deg, transparent 42%, black);
 }
 #contact h2 {
@@ -743,6 +759,9 @@ footer a:first-child {
   }
 }
 @media (prefers-reduced-motion: no-preference) {
+  .ready span:last-child {
+    visibility: hidden;
+  }
   .ready .pause {
     display: grid;
     place-items: center;
