@@ -11,7 +11,7 @@ Check JavaScript with `node --check script.js`. Test keyboard navigation, mobile
 ## Implementation
 
 - Semantic HTML, responsive CSS, and vanilla JavaScript.
-- Canvas trefoil rendered on resize with CSS motion respecting reduced-motion preferences.
+- WebGL 2 trefoil with pointer interaction, a pause control, reduced motion and a static WebP fallback. Project artwork uses Pathly destination imagery and NASA GIBS imagery from EarthPulse (February 15, 2026).
 - Self-hosted Manrope (OFL), Lucide icons (ISC), and technology marks from Simple Icons. License files are in assets.
 
 Cloudflare Pages deploys from main.

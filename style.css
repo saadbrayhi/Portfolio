@@ -408,38 +408,6 @@ article:hover {
 .chart b:last-child {
   width: 40%;
 }
-.earth {
-  background: radial-gradient(ellipse at 50% 120%, #218d86, #041822 75%);
-}
-.earth:before,
-.path:before {
-  content: "";
-  position: absolute;
-  border-radius: 100%;
-  width: 120%;
-  aspect-ratio: 1;
-  top: 67%;
-  box-shadow:
-    0 0 35px #63ffdc,
-    inset 0 0 20px #9ff;
-  background: repeating-radial-gradient(
-    ellipse at 57% 30%,
-    #123840,
-    #197474 2%,
-    #0c3438 3%
-  );
-}
-.path {
-  background: linear-gradient(120deg, #493acc, #a890ff);
-}
-.path:before {
-  background: none;
-  border: 2px dashed #fff6;
-  box-shadow: none;
-  top: 30%;
-  transform: rotate(-18deg);
-  aspect-ratio: 4;
-}
 .skill {
   background: #bfd1ef;
 }
@@ -514,7 +482,7 @@ footer a:first-child {
     margin-left: auto;
     padding: 7px 12px;
   }
-  .js button {
+  .js nav button {
     display: flex;
     padding: 10px;
     border: 0;
@@ -616,17 +584,6 @@ footer a:first-child {
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  canvas {
-    animation: drift 10s ease-in-out infinite alternate;
-  }
-  @keyframes drift {
-    from {
-      transform: translateY(-1%) rotate(-4deg);
-    }
-    to {
-      transform: translateY(1%) rotate(5deg);
-    }
-  }
   .intro {
     animation: enter 0.65s ease-out;
   }
@@ -635,5 +592,200 @@ footer a:first-child {
       opacity: 0;
       transform: translateY(14px);
     }
+  }
+}
+/* Keep the same silhouette when WebGL isn't available. */
+.art:not(.ready) canvas {
+  background: url(assets/trefoil.webp) center/contain no-repeat;
+}
+.art {
+  background: radial-gradient(closest-side, #3349ee42, transparent);
+}
+.role {
+  width: fit-content;
+  background: linear-gradient(110deg, #71ceff, #558bff 46%, #a89aff);
+  background-clip: text;
+  color: transparent;
+}
+.actions .primary {
+  background: linear-gradient(115deg, #2263eb, #554ce6);
+  box-shadow:
+    inset 0 1px 0 #ffffff42,
+    0 8px 32px #3159ff35;
+}
+.art .pause {
+  position: absolute;
+  right: 6%;
+  bottom: 6%;
+  padding: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  pointer-events: auto;
+  background: #0e1424;
+  color: #acbfe8;
+  font: 700 14px Manrope;
+}
+.pause:hover {
+  border-color: #70baff;
+  color: white;
+}
+.earth:before,
+.path:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+}
+.earth:before {
+  background-image:
+    linear-gradient(120deg, #022b2bbf, #04313850), url(assets/wetlands.webp);
+  filter: saturate(1.6) contrast(1.35);
+}
+.earth:after {
+  content: "";
+  position: absolute;
+  width: 70%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid #62ffda90;
+  box-shadow:
+    0 0 0 36px #27ffb910,
+    0 0 0 37px #64ffcc40,
+    0 0 0 76px #27ffb90d,
+    inset 0 0 50px #48ffd544;
+}
+.earth strong:before {
+  content: "";
+  display: inline-block;
+  width: 0.8em;
+  height: 0.8em;
+  margin-right: 0.22em;
+  background: #6affcc;
+  clip-path: polygon(
+    0 50%,
+    22% 50%,
+    37% 0,
+    58% 80%,
+    73% 32%,
+    84% 50%,
+    100% 50%,
+    100% 60%,
+    79% 60%,
+    74% 52%,
+    56% 100%,
+    37% 30%,
+    28% 60%,
+    0 60%
+  );
+}
+.path:before {
+  background-image:
+    linear-gradient(120deg, #1b195dad, #52207166), url(assets/france.jpg);
+}
+.path strong {
+  font-style: italic;
+  text-shadow: 0 4px 20px #1e143888;
+}
+.path:after {
+  content: "";
+  position: absolute;
+  width: 115%;
+  height: 86%;
+  border-radius: 50%;
+  border: 2px dashed #fff8;
+  transform: rotate(-16deg);
+}
+.skill {
+  background: linear-gradient(145deg, #2dbda9, #123054);
+}
+.skill img {
+  transform: rotate(4deg);
+}
+.job aside {
+  position: relative;
+  padding-left: 23px;
+}
+.job aside:before {
+  content: "";
+  position: absolute;
+  left: 1px;
+  top: 20px;
+  width: 8px;
+  height: 8px;
+  background: #609bff;
+  box-shadow: 0 0 0 5px #1c2c47;
+  border-radius: 100%;
+}
+#contact {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+#contact:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url(assets/trefoil.webp) right -10% top 35% / 55% auto no-repeat;
+  mask-image: linear-gradient(90deg, transparent 42%, black);
+}
+#contact h2 {
+  font-size: clamp(55px, 7vw, 96px);
+  margin-bottom: 20px;
+}
+@media (max-width: 760px) {
+  #contact:after {
+    opacity: 0.45;
+    background-size: 68%;
+    background-position: right -40% center;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ready .pause {
+    display: grid;
+    place-items: center;
+  }
+  .visual:before,
+  .visual img,
+  .dashboard {
+    transition: transform 0.75s cubic-bezier(0.2, 0.7, 0.25, 1);
+  }
+  article:is(:hover, :focus-within)
+    :is(.visual:before, .visual img, .dashboard) {
+    transform: scale(1.07);
+  }
+  .copy a i {
+    transition: translate 0.25s;
+  }
+  .copy a:hover i {
+    translate: 3px -3px;
+  }
+  .stack span {
+    transition: transform 0.25s;
+  }
+  .stack span:hover {
+    transform: translateY(-4px);
+  }
+  @supports (animation-timeline: view()) {
+    article,
+    .job,
+    .block h2 {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 30%;
+    }
+    @keyframes rise {
+      from {
+        opacity: 0.3;
+        transform: translateY(28px);
+      }
+    }
+  }
+}
+@media (forced-colors: active) {
+  .role {
+    color: CanvasText;
   }
 }
