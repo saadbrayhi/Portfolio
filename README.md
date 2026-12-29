@@ -11,7 +11,7 @@ Check JavaScript with `node --check script.js`. Test keyboard navigation, mobile
 ## Implementation
 
 - Semantic HTML, responsive CSS, and vanilla JavaScript.
-- WebGL 2 particle monogram with pointer and scroll interaction, a pause control, reduced motion and a static WebP fallback. Project artwork uses Pathly destination imagery and NASA GIBS imagery from EarthPulse (February 15, 2026).
+- A WebGL 2 infinity ribbon releases particles that form the SB monogram. Tap the canvas or use Replay to repeat the transition. Pause, reduced motion and a static WebP fallback are supported. Project artwork uses Pathly destination imagery and NASA GIBS imagery from EarthPulse (February 15, 2026).
 - Self-hosted Manrope (OFL), Lucide icons (ISC), and technology marks from Simple Icons. License files are in assets.
 
 Cloudflare Pages deploys from main.
