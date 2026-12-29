@@ -1,135 +1,92 @@
-(() => {
-  'use strict';
+const menu = document.querySelector("button");
+const links = document.querySelector("#links");
+function toggle(open) {
+  links.classList.toggle("open", open);
+  menu.setAttribute("aria-expanded", String(open));
+}
+menu.onclick = () => {
+  toggle(!links.classList.contains("open"));
+  if (links.classList.contains("open")) links.querySelector("a").focus();
+};
+document.addEventListener("click", (e) => {
+  if (!menu.contains(e.target)) toggle(false);
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && links.classList.contains("open")) {
+    toggle(false);
+    menu.focus();
+  }
+});
+const anchors = [...links.querySelectorAll("a")];
+function highlight() {
+  let current = anchors
+    .filter(
+      (a) => document.querySelector(a.hash).getBoundingClientRect().top <= 140,
+    )
+    .pop();
+  anchors.forEach((a) =>
+    a === current
+      ? a.setAttribute("aria-current", "location")
+      : a.removeAttribute("aria-current"),
+  );
+}
+window.addEventListener("scroll", highlight, { passive: true });
+highlight();
 
-  const header = document.querySelector('[data-header]');
-  const navToggle = document.querySelector('[data-nav-toggle]');
-  const navMenu = document.querySelector('[data-nav-menu]');
-  const main = document.querySelector('main');
-  const footer = document.querySelector('footer');
-  const navLinks = navMenu ? [...navMenu.querySelectorAll('a[href^="#"]')] : [];
-  const mobileNav = window.matchMedia('(max-width: 56rem)');
-
-  let menuOpen = false;
-  let scrollQueued = false;
-
-  const setPageInert = (inert) => {
-    [main, footer].forEach((element) => {
-      if (element) element.inert = inert;
-    });
-  };
-
-  const openMenu = () => {
-    if (!navToggle || !navMenu || !mobileNav.matches) return;
-
-    menuOpen = true;
-    navMenu.classList.add('is-open');
-    navToggle.setAttribute('aria-expanded', 'true');
-    navToggle.setAttribute('aria-label', 'Close navigation');
-    document.body.classList.add('menu-open');
-    setPageInert(true);
-  };
-
-  const closeMenu = ({ returnFocus = false } = {}) => {
-    if (!navToggle || !navMenu) return;
-
-    menuOpen = false;
-    navMenu.classList.remove('is-open');
-    navToggle.setAttribute('aria-expanded', 'false');
-    navToggle.setAttribute('aria-label', 'Open navigation');
-    document.body.classList.remove('menu-open');
-    setPageInert(false);
-
-    if (returnFocus) navToggle.focus();
-  };
-
-  navToggle?.addEventListener('click', () => {
-    if (menuOpen) closeMenu();
-    else openMenu();
+// Sweep a circular mesh along a trefoil. Paint from back to front once per resize.
+const canvas = document.querySelector("canvas");
+const ctx = canvas.getContext("2d");
+const { sin, cos, PI, hypot } = Math;
+function center(t) {
+  const r = 2 + 0.89 * cos(3 * t);
+  return [r * cos(2 * t - 0.5), r * sin(2 * t - 0.5), 1.35 * sin(3 * t)];
+}
+function ring(t) {
+  const [x, y, z] = center(t);
+  const delta = center(t + 0.001).map((v, i) => v - [x, y, z][i]);
+  const [a, b, c] = delta.map((v) => v / hypot(...delta));
+  const d = hypot(a, b);
+  return Array.from({ length: 49 }, (_, i) => {
+    const angle = (2 * PI * i) / 48;
+    const u = 0.72 * cos(angle),
+      v = 0.72 * sin(angle);
+    return [
+      x + (b * u + a * c * v) / d,
+      y + (b * c * v - a * u) / d,
+      z - d * v,
+    ];
   });
-
-  navLinks.forEach((link) => {
-    link.addEventListener('click', () => closeMenu());
-  });
-
-  document.addEventListener('keydown', (event) => {
-    if (!menuOpen) return;
-
-    if (event.key === 'Escape') {
-      event.preventDefault();
-      closeMenu({ returnFocus: true });
-      return;
-    }
-
-    if (event.key !== 'Tab' || !navToggle || !navMenu) return;
-
-    const focusable = [navToggle, ...navMenu.querySelectorAll('a[href]')];
-    const first = focusable[0];
-    const last = focusable[focusable.length - 1];
-
-    if (event.shiftKey && document.activeElement === first) {
-      event.preventDefault();
-      last.focus();
-    } else if (!event.shiftKey && document.activeElement === last) {
-      event.preventDefault();
-      first.focus();
-    }
-  });
-
-  const handleNavBreakpoint = (event) => {
-    if (!event.matches) closeMenu();
-  };
-
-  mobileNav.addEventListener?.('change', handleNavBreakpoint);
-
-  const updateHeader = () => {
-    header?.classList.toggle('is-scrolled', window.scrollY > 12);
-    scrollQueued = false;
-  };
-
-  updateHeader();
-  window.addEventListener('scroll', () => {
-    if (scrollQueued) return;
-    scrollQueued = true;
-    window.requestAnimationFrame(updateHeader);
-  }, { passive: true });
-
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const revealElements = document.querySelectorAll('.reveal');
-
-  if (reducedMotion || !('IntersectionObserver' in window)) {
-    revealElements.forEach((element) => element.classList.add('is-visible'));
-  } else {
-    const revealObserver = new IntersectionObserver((entries, observer) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add('is-visible');
-        observer.unobserve(entry.target);
+}
+function draw() {
+  const size = Math.round(canvas.clientWidth * Math.min(devicePixelRatio, 2));
+  if (!size || (canvas.width === size && canvas.height === size)) return;
+  canvas.width = canvas.height = size;
+  const scale = size / 7.7;
+  ctx.setTransform(scale, 0, 0, scale, size * 0.465, size * 0.485);
+  const faces = [];
+  let last = ring(0);
+  for (let i = 1; i <= 320; i++) {
+    const next = ring((i * 2 * PI) / 320);
+    for (let j = 0; j < 48; j++) {
+      const points = [last[j], next[j], next[j + 1], last[j + 1]];
+      faces.push({
+        points,
+        z: points.reduce((s, p) => s + p[2], 0) / 4,
+        light: sin((j * PI) / 24),
       });
-    }, { threshold: 0.1, rootMargin: '0px 0px -4% 0px' });
-
-    revealElements.forEach((element) => revealObserver.observe(element));
+    }
+    last = next;
   }
-
-  if ('IntersectionObserver' in window && navLinks.length) {
-    const linkById = new Map(navLinks.map((link) => [link.hash.slice(1), link]));
-    const sections = [...linkById.keys()]
-      .map((id) => document.getElementById(id))
-      .filter(Boolean);
-
-    const sectionObserver = new IntersectionObserver((entries) => {
-      const visible = entries
-        .filter((entry) => entry.isIntersecting)
-        .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-
-      if (!visible) return;
-
-      navLinks.forEach((link) => link.removeAttribute('aria-current'));
-      linkById.get(visible.target.id)?.setAttribute('aria-current', 'location');
-    }, { rootMargin: '-20% 0px -60% 0px', threshold: [0, 0.2, 0.5] });
-
-    sections.forEach((section) => sectionObserver.observe(section));
+  ctx.lineWidth = 0.008;
+  for (const { points, z, light } of faces.sort((a, b) => a.z - b.z)) {
+    const brightness = Math.round(40 + 14 * z - 14 * light);
+    ctx.beginPath();
+    for (const [x, y] of points) ctx.lineTo(x, y);
+    ctx.closePath();
+    ctx.fillStyle = `hsl(224 89% ${Math.max(6, brightness * 0.32)}%)`;
+    ctx.fill();
+    ctx.strokeStyle = `hsl(${224 - z * 6} 100% ${brightness}%)`;
+    ctx.stroke();
   }
-
-  const year = document.querySelector('[data-year]');
-  if (year) year.textContent = String(new Date().getFullYear());
-})();
+}
+new ResizeObserver(draw).observe(canvas);
